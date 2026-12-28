@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-skills"
+version = "0.1.0"
+description = "Production-grade Agent Skills (SKILL.md) for AI coding agents, with a stdlib-only CLI to list, validate, and install them."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Osameh Zabihizadeh" },
+]
+keywords = ["ai-agents", "agent-skills", "skill-md", "coding-agents", "llm", "python"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+ai-agent-skills = "ai_agent_skills.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OsamehCode/ai-agent-skills"
+Repository = "https://github.com/OsamehCode/ai-agent-skills"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
